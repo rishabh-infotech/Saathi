@@ -1,0 +1,32 @@
+services:
+  api:
+    build:
+      context: .
+      target: api
+    env_file: .env.production
+    restart: unless-stopped
+    expose:
+      - "8000"
+    # Mount trained models only when they are available on the production server.
+    volumes:
+      - ${SAATHI_MODELS_DIRECTORY:-./models}:/models:ro
+
+  web:
+    build:
+      context: .
+      target: web
+    environment:
+      SAATHI_DOMAIN: ${SAATHI_DOMAIN}
+    depends_on:
+      - api
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,331 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Google Fonts fallback ─────────────────────────────────── */
+@layer base {
+  html {
+    font-family: "DM Sans", system-ui, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ── DARK theme (default) ── */
+  :root,
+  .dark {
+    color-scheme: dark;
+    --bg-base: #11141a;
+    --bg-layer1: #181d26;
+    --bg-layer2: #222936;
+    --bg-layer3: #2d3747;
+    --bg-layer4: #394658;
+
+    --surface: #1c2430;
+    --surface-high: #273242;
+    --surface-hover: #303d50;
+
+    --border: rgba(255, 255, 255, 0.07);
+    --border-mid: rgba(255, 255, 255, 0.11);
+    --border-high: rgba(255, 255, 255, 0.2);
+
+    --text-primary: #f4f7f6;
+    --text-secondary: #c4d0cf;
+    --text-muted: #97aaa8;
+
+    --nav-bg: #151b24;
+    --sidebar-bg: #172029;
+
+    --sage-glow: rgba(164, 141, 203, 0.23);
+    --lav-glow: rgba(196, 181, 217, 0.21);
+
+    --input-bg: #1b2531;
+    --input-border: rgba(255, 255, 255, 0.1);
+    --input-focus: rgba(196, 181, 217, 0.45);
+
+    --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --glow-shadow: 0 0 40px rgba(168, 197, 160, 0.12);
+  }
+
+  /* ── LIGHT theme ── */
+  .light {
+    color-scheme: light;
+    --bg-base: #f7f8f5;
+    --bg-layer1: #f1f5f0;
+    --bg-layer2: #e7eee7;
+    --bg-layer3: #d9e5da;
+    --bg-layer4: #cadbcf;
+
+    --surface: #ffffff;
+    --surface-high: #ffffff;
+    --surface-hover: #edf4ea;
+
+    --border: rgba(0, 0, 0, 0.07);
+    --border-mid: rgba(0, 0, 0, 0.11);
+    --border-high: rgba(0, 0, 0, 0.18);
+
+    --text-primary: #173a31;
+    --text-secondary: #48685f;
+    --text-muted: #6d857d;
+
+    --nav-bg: rgba(255, 253, 248, 0.86);
+    --sidebar-bg: #ecf3e9;
+
+    --sage-glow: rgba(90, 138, 100, 0.15);
+    --lav-glow: rgba(112, 90, 168, 0.1);
+
+    --input-bg: #ffffff;
+    --input-border: rgba(0, 0, 0, 0.12);
+    --input-focus: rgba(123, 94, 167, 0.4);
+
+    --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    --glow-shadow: 0 0 40px rgba(90, 138, 100, 0.08);
+  }
+}
+
+/* ─── Component shortcuts ─────────────────────────────────────────────────── */
+@layer components {
+  .page-bg {
+    @apply bg-[var(--bg-base)] text-[var(--text-primary)] min-h-screen transition-colors duration-300;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-[var(--surface)] border border-[var(--border)] rounded-2xl shadow-[var(--card-shadow)] transition-all duration-200;
+  }
+  .card-hover {
+    @apply hover:bg-[var(--surface-high)] hover:border-[var(--border-mid)] hover:shadow-lg hover:-translate-y-0.5;
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full bg-[var(--input-bg)] border border-[var(--input-border)]
+           text-[var(--text-primary)] placeholder:text-[var(--text-muted)]
+           rounded-xl px-4 py-3 text-sm outline-none
+           transition-all duration-200
+           focus:border-lavender-400 focus:ring-2 focus:ring-[var(--input-focus)];
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply bg-sage-300 hover:bg-sage-400 text-navy-900
+           font-semibold text-sm rounded-full px-6 py-3
+           transition-all duration-200 active:scale-95
+           shadow-sm hover:shadow-glow-sage;
+  }
+  .btn-ghost {
+    @apply border border-[var(--border-high)] text-[var(--text-primary)]
+           hover:bg-[var(--surface-hover)] font-medium text-sm
+           rounded-full px-6 py-3 transition-all duration-200 active:scale-95;
+  }
+  .btn-lavender {
+    @apply bg-lavender-600 hover:bg-lavender-700 text-white
+           font-semibold text-sm rounded-full px-6 py-3
+           transition-all duration-200 active:scale-95;
+  }
+  .btn-danger {
+    @apply bg-red-500/15 hover:bg-red-500/25 text-red-400
+           border border-red-500/30 font-semibold text-sm
+           rounded-xl px-4 py-2 transition-all duration-200;
+  }
+
+  /* Nav */
+  .nav-link {
+    @apply text-[var(--text-secondary)] hover:text-[var(--text-primary)]
+           text-sm font-medium transition-colors duration-150 cursor-pointer;
+  }
+
+  /* Sidebar items */
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2 rounded-xl
+           text-navy-200 hover:bg-white/5 cursor-pointer
+           transition-all duration-150 text-sm font-medium;
+  }
+  .sidebar-item.active {
+    @apply bg-sage-300/15 text-sage-300;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full;
+  }
+  .badge-sage {
+    @apply bg-sage-300/15 text-sage-300;
+  }
+  .badge-lav {
+    @apply bg-lavender-300/15 text-lavender-300;
+  }
+  .badge-amber {
+    @apply bg-amber-400/15 text-amber-400;
+  }
+  .badge-red {
+    @apply bg-red-400/12 text-red-400;
+  }
+  .badge-navy {
+    @apply bg-navy-300/20 text-navy-200;
+  }
+
+  /* Section labels */
+  .section-label {
+    @apply text-xs font-bold tracking-widest text-sage-300 uppercase;
+  }
+  .section-title {
+    @apply font-serif text-3xl md:text-4xl text-[var(--text-primary)] leading-tight;
+  }
+  .section-sub {
+    @apply text-[var(--text-secondary)] text-sm md:text-base leading-relaxed max-w-xl mx-auto;
+  }
+
+  /* Stat cards */
+  .stat-card {
+    @apply card p-4 flex flex-col gap-1;
+  }
+  .stat-value {
+    @apply text-2xl font-serif text-[var(--text-primary)];
+  }
+  .stat-label {
+    @apply text-xs text-[var(--text-muted)];
+  }
+}
+
+/* Pages created before the shared token system used fixed pastel colours.
+   These rules make those screens participate in the same accessible theme. */
+.dark body { background: var(--bg-base); color: var(--text-primary); }
+.dark [class*="bg-[#f7f8f5]"],
+.dark [class*="bg-[#f8f5ef]"],
+.dark [class*="bg-[#fffdf8]"] { background-color: var(--bg-base) !important; }
+.dark [class*="bg-white"],
+.dark [class*="bg-[#fffaf3]"] { background-color: var(--surface) !important; }
+.dark [class*="bg-[#f0ede5]"],
+.dark [class*="bg-[#f5f7f3]"],
+.dark [class*="bg-[#f7f0e6]"] { background-color: var(--surface-high) !important; }
+.dark [class*="bg-[#eef6ef]"],
+.dark [class*="bg-[#e1eee4]"],
+.dark [class*="bg-[#e2f1e3]"],
+.dark [class*="bg-[#f0eff9]"] { background-color: #243a36 !important; }
+.dark [class*="border-[#dfe6df]"],
+.dark [class*="border-[#dbe5d9]"],
+.dark [class*="border-[#edf0ec]"] { border-color: var(--border-mid) !important; }
+.dark [class*="text-[#18352f]"],
+.dark [class*="text-[#193b33]"],
+.dark [class*="text-[#315e50]"],
+.dark [class*="text-[#244d41]"] { color: var(--text-primary) !important; }
+.dark [class*="text-[#557269]"],
+.dark [class*="text-[#58736a]"],
+.dark [class*="text-[#6d847b]"],
+.dark [class*="text-[#71837b]"] { color: var(--text-secondary) !important; }
+.dark select, .dark input[type="datetime-local"] { color-scheme: dark; }
+.light select, .light input[type="datetime-local"] { color-scheme: light; }
+
+/* ─── Custom scrollbar ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-mid);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-high);
+}
+
+/* ─── Breathing animation ──────────────────────────────────────────────────── */
+@keyframes breatheRing {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+}
+.animate-breathe-ring {
+  animation: breatheRing 4s ease-in-out infinite;
+}
+
+/* ─── Mood chart bar fill ─────────────────────────────────────────────────── */
+@keyframes barGrow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.bar-grow {
+  animation: barGrow 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: bottom;
+}
+
+/* ─── Page transitions ────────────────────────────────────────────────────── */
+.page-enter {
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Noise texture overlay ──────────────────────────────────────────────── */
+.noise-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* ─── Gradient mesh hero ─────────────────────────────────────────────────── */
+.hero-mesh {
+  background:
+    radial-gradient(
+      ellipse 80% 60% at 20% 30%,
+      rgba(45, 53, 97, 0.8) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 80% 70%,
+      rgba(168, 197, 160, 0.08) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 70% 80% at 50% 50%,
+      rgba(196, 181, 217, 0.05) 0%,
+      transparent 65%
+    );
+}
+.light .hero-mesh {
+  background:
+    radial-gradient(
+      ellipse 80% 60% at 20% 30%,
+      rgba(45, 53, 97, 0.95) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 80% 70%,
+      rgba(168, 197, 160, 0.15) 0%,
+      transparent 55%
+    );
+}
+
+/* Dashboard uses the same token palette as the rest of the application. */
+.dark .dashboard-theme { background: var(--bg-base) !important; color: var(--text-primary) !important; }
+.dark .dashboard-theme header { background: color-mix(in srgb, var(--nav-bg) 92%, transparent) !important; border-color: var(--border-mid) !important; }
+.dark .dashboard-theme [class*="bg-white"] { background-color: var(--surface) !important; border-color: var(--border-mid) !important; }
+.dark .dashboard-theme [class*="bg-[#f0ede5]"],
+.dark .dashboard-theme [class*="bg-[#f7f0e6]"] { background-color: var(--surface-high) !important; }
+.dark .dashboard-theme [class*="bg-[#e1eee4]"],
+.dark .dashboard-theme [class*="bg-[#eef6ef]"] { background-color: #243a36 !important; }

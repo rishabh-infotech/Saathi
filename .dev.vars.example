@@ -1,0 +1,3 @@
+# Only for local testing of Cloudflare Pages Functions. Never commit real values.
+# In production, add API_ORIGIN in Cloudflare Pages > Settings > Environment variables.
+API_ORIGIN=https://api.example.com

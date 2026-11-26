@@ -1,0 +1,18 @@
+node_modules/
+dist/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+certs/
+data/
+qdrant_db/
+src/components/chat/qdrant_db/
+
+# Local runtime output and backup archives — source and deployment files stay tracked.
+*.log
+*.tsbuildinfo
+archive.zip
+.vscode/

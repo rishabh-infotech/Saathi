@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+psycopg[binary]
+openai
+qdrant-client
+langchain-openai
+langchain-qdrant
+langchain-text-splitters
+pandas
+sentence-transformers
+anthropic
+google-genai
+httpx
+transformers
+torch
+safetensors

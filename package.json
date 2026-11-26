@@ -1,0 +1,38 @@
+{
+  "name": "saathi",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:https": "node scripts/dev-https.mjs",
+    "https:cert": "node scripts/local-https.mjs",
+    "trust:https": "node scripts/trust-local-ca.mjs --install",
+    "https:trust-help": "node scripts/trust-local-ca.mjs",
+    "https:serve-ca": "node scripts/serve-local-ca.mjs",
+    "community:make-admin": ".\\.venv\\Scripts\\python.exe scripts\\promote-community-admin.py",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "fastapi": "^0.0.8",
+    "framer-motion": "^11.18.2",
+    "genai": "^0.0.18",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-icons": "^5.6.0",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.41",
+    "tailwindcss": "^3.4.10",
+    "typescript": "^5.5.3",
+    "vite": "^5.4.2"
+  }
+}
