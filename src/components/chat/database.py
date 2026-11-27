@@ -1,6 +1,8 @@
 """PostgreSQL persistence for Saathi accounts and login sessions."""
 
 import os
+from contextlib import contextmanager
+from typing import Iterator
 
 import psycopg
 from psycopg.rows import dict_row
@@ -15,9 +17,14 @@ def _database_url() -> str:
     return database_url
 
 
-def connect() -> psycopg.Connection:
-    """Return a PostgreSQL connection whose query results support named fields."""
-    return psycopg.connect(_database_url(), row_factory=dict_row)
+@contextmanager
+def connect() -> Iterator[psycopg.Connection]:
+    """Open a short-lived request connection and always release its Supabase slot."""
+    connection = psycopg.connect(_database_url(), row_factory=dict_row)
+    try:
+        yield connection
+    finally:
+        connection.close()
 
 
 def initialize_database() -> None:

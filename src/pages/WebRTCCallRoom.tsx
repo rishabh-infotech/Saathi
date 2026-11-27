@@ -26,6 +26,7 @@ export default function WebRTCCallRoom() {
   const signalCursor = useRef(0)
   const pendingCandidates = useRef<RTCIceCandidateInit[]>([])
   const ended = useRef(false)
+  const signalPollInFlight = useRef(false)
 
   const stopMedia = () => {
     localStream.current?.getTracks().forEach(track => track.stop())
@@ -143,6 +144,8 @@ export default function WebRTCCallRoom() {
   useEffect(() => {
     if (!call) return
     const pollSignals = async () => {
+      if (signalPollInFlight.current) return
+      signalPollInFlight.current = true
       try {
         const data = await api(`/calls/${call.id}/signals?after=${signalCursor.current}`)
         if (data.status === 'ended') {
@@ -170,10 +173,14 @@ export default function WebRTCCallRoom() {
             await addQueuedCandidates()
           } else if (payload.type === 'ice') await addCandidate(payload.candidate)
         }
-      } catch { /* polling will retry */ }
+      } catch {
+        // The next poll retries transient network or signalling errors.
+      } finally {
+        signalPollInFlight.current = false
+      }
     }
     pollSignals()
-    const timer = window.setInterval(pollSignals, 700)
+    const timer = window.setInterval(pollSignals, 1_500)
     return () => window.clearInterval(timer)
   }, [call])
 
