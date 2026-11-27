@@ -3,6 +3,7 @@
 import os
 from contextlib import contextmanager
 from typing import Iterator
+from urllib.parse import urlsplit, urlunsplit
 
 import psycopg
 from psycopg.rows import dict_row
@@ -14,6 +15,13 @@ def _database_url() -> str:
         raise RuntimeError(
             "DATABASE_URL is not configured. Add it to the backend .env file before starting Saathi."
         )
+    # The Supabase Session Pooler (5432) has a very small fixed connection
+    # limit. Saathi handles short API requests and WebRTC signal polling, so
+    # use its Transaction Pooler (6543) instead. This preserves the existing
+    # hostname, credentials, database, and SSL options in DATABASE_URL.
+    parsed = urlsplit(database_url)
+    if parsed.hostname and parsed.hostname.endswith(".pooler.supabase.com") and parsed.port == 5432:
+        return urlunsplit((parsed.scheme, f"{parsed.netloc.rsplit(':', 1)[0]}:6543", parsed.path, parsed.query, parsed.fragment))
     return database_url
 
 
