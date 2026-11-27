@@ -31,6 +31,11 @@ def connect() -> Iterator[psycopg.Connection]:
     connection = psycopg.connect(_database_url(), row_factory=dict_row)
     try:
         yield connection
+    except Exception:
+        connection.rollback()
+        raise
+    else:
+        connection.commit()
     finally:
         connection.close()
 
