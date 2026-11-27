@@ -715,10 +715,20 @@ def create_call(request: CallCreateRequest, authorization: str | None = Header(d
         if not doctor_id:
             raise HTTPException(status_code=400, detail="Choose a live volunteer")
         with connect() as connection:
-            volunteer = connection.execute("SELECT 1 FROM users JOIN volunteer_profiles ON volunteer_profiles.volunteer_id=users.id WHERE users.id=%s AND users.role='volunteer' AND volunteer_profiles.is_live=TRUE", (doctor_id,)).fetchone()
+            # Check the same heartbeat window that the live-volunteer list uses.
+            # This prevents a stale card from opening a call after the volunteer
+            # has closed their dashboard or their device has gone offline.
+            volunteer = connection.execute(
+                """SELECT 1 FROM users
+                   JOIN volunteer_profiles ON volunteer_profiles.volunteer_id=users.id
+                   WHERE users.id=%s AND users.role='volunteer'
+                     AND volunteer_profiles.is_live=TRUE
+                     AND volunteer_profiles.updated_at >= CURRENT_TIMESTAMP - INTERVAL '45 seconds'""",
+                (doctor_id,),
+            ).fetchone()
             busy = connection.execute("SELECT 1 FROM calls WHERE doctor_id=%s AND kind='volunteer' AND status='active' AND last_activity_at >= CURRENT_TIMESTAMP - INTERVAL '30 seconds'", (doctor_id,)).fetchone()
         if not volunteer:
-            raise HTTPException(status_code=404, detail="That volunteer is no longer live")
+            raise HTTPException(status_code=409, detail="That volunteer is no longer live. Refresh the live volunteer list and choose an available person.")
         if busy:
             raise HTTPException(status_code=409, detail="That volunteer is currently on a call")
     if request.kind == "session":
@@ -1025,7 +1035,12 @@ async def chat_endpoint(request: ChatRequest, authorization: str | None = Header
                 "SELECT value FROM mood_checkins WHERE user_id=%s ORDER BY checkin_date DESC LIMIT 1", (user["id"],)
             ).fetchone()
         mood_value = mood_row["value"] if mood_row else None
-        from emotional_models import analyse_text
+        # Works both when FastAPI is launched as a package module and when the
+        # file is run directly during local development.
+        try:
+            from .emotional_models import analyse_text
+        except ImportError:
+            from emotional_models import analyse_text
         analysis = analyse_text(user_query, mood_value)
         with connect() as connection:
             connection.execute(
